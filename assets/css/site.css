@@ -330,3 +330,17 @@ tbody tr:hover{background:#f8fbff}
   .hero-img{z-index:1}
   .hero .t{z-index:3}
 }
+
+/* Home da 960px: titolo a metà altezza sulla sinistra, staccato dalla testata.
+   Una velatura blu dal bordo sinistro lo rende leggibile sopra il castello; resta lontano dalla torre e da Verdi.
+   Parte subito a destra del rametto sinistro. */
+@media (min-width:960px){
+  .hero .t{position:absolute;z-index:3;margin:0;padding:0;width:auto;max-width:max(34vw,430px);top:50%;transform:translateY(-50%);
+    left:calc(max(var(--rw) * -.25,var(--mg) - var(--rw) * .55) + var(--rw) + 12px)}
+  .hero .sub{white-space:normal}
+  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(7,20,31,.85) 0,rgba(7,20,31,.55) 30%,transparent 55%)}
+}
+@media (min-width:960px) and (max-width:1199px){
+  .hero .t{max-width:max(25vw,250px)}
+}
