@@ -317,12 +317,16 @@ tbody tr:hover{background:#f8fbff}
 .reveal-reset img,.reveal-reset .reveal-tiles span{transition:none!important}
 @media (prefers-reduced-motion:reduce){.reveal-tiles{display:none}.reveal-ready img{transform:none}}
 
-/* copertina: rametti dorati davanti ai bordi sfumati della foto, che salgono dagli angoli in basso (solo da 960px) */
+/* copertina: rametti dorati ai lati della foto, che salgono dagli angoli in basso (solo da 960px).
+   --hh = altezza della copertina, --rw = larghezza del rametto, --mg = fascia laterale libera accanto alla foto.
+   Il rametto sta per metà nella fascia laterale (o fuori schermo) e copre la foto solo per l'altra metà. */
 @media (min-width:960px){
-  .hero::before,.hero::after{content:"";position:absolute;bottom:0;height:88%;aspect-ratio:233/440;z-index:2;pointer-events:none;
+  .hero{--hh:min(calc(100vw * 825 / 1536),calc(100svh - var(--header) - 1px));--rw:calc(var(--hh) * .78 * 233 / 440);
+    --mg:calc((100% - min(100%,var(--hh) * 1536 / 825)) / 2)}
+  .hero::before,.hero::after{content:"";position:absolute;bottom:0;height:78%;width:var(--rw);z-index:2;pointer-events:none;
     background:url(../img/rametto-sx.webp) left bottom/contain no-repeat;filter:brightness(1.25) saturate(1.1)}
-  .hero::before{left:calc((100% - min(100%,(100svh - var(--header)) * 1536 / 825)) / 2 - 3%)}
-  .hero::after{right:calc((100% - min(100%,(100svh - var(--header)) * 1536 / 825)) / 2 - 3%);background-image:url(../img/rametto-dx.webp);background-position:right bottom}
+  .hero::before{left:max(var(--rw) * -.25,var(--mg) - var(--rw) * .55)}
+  .hero::after{right:max(var(--rw) * -.25,var(--mg) - var(--rw) * .55);background-image:url(../img/rametto-dx.webp);background-position:right bottom}
   .hero-img{z-index:1}
   .hero .t{z-index:3}
 }
