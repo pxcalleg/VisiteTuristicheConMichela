@@ -287,3 +287,12 @@ tbody tr:hover{background:#f8fbff}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Animazione: comparsa a blocchi (attiva solo se il JS ha preparato l'elemento) ---------- */
+.reveal-ready{position:relative;overflow:hidden}
+.reveal-ready img{transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.revealed img{transform:none}
+.reveal-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none}
+.reveal-tiles span{background:var(--tint);opacity:1;transform:scale(1.02);transition:opacity .55s ease,transform .55s ease}
+.revealed .reveal-tiles span{opacity:0;transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){.reveal-tiles{display:none}.reveal-ready img{transform:none}}
