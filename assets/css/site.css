@@ -97,12 +97,16 @@ figcaption{font-size:13px;color:#6b7c90;margin-top:8px;text-align:center}
 /* ---------- Home ---------- */
 /* copertina come nel brandbook 6: la foto di Busseto si vede sempre intera (proporzioni 1034x731, nessun ritaglio).
    Telefono: foto intera e titolo subito sotto su fondo blu notte. Da 769px: titolo sovrapposto alla foto. */
-.hero{position:relative;color:#fff;background:var(--navy-2);overflow:hidden}
-.hero-img{display:block;position:relative;width:100%;aspect-ratio:1034/731}
+.hero{position:relative;display:flex;flex-direction:column;color:#fff;overflow:hidden;
+  /* cielo notturno del brand dietro la foto scontornata (il cielo della foto è trasparente) */
+  background:linear-gradient(180deg,#07141f 0%,var(--navy-2) 38%,#16365f 78%,#1d4475 100%)}
+.hero-img{display:block;position:relative;width:100%;aspect-ratio:4/3}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.hero .t{position:relative;z-index:1;padding-top:26px;padding-bottom:36px}
-.hero h1{font:500 40px/1.05 var(--serif);max-width:11ch}
-.hero .sub{margin:16px 0 0;font-size:16px;color:var(--sky);max-width:34ch}
+/* telefono: titolo nel cielo, sopra la foto; la torre "sale" nello stesso blu */
+.hero .t{order:-1;position:relative;z-index:1;padding-top:36px;padding-bottom:0}
+.hero h1{font:500 38px/1.06 var(--serif);max-width:11ch}
+.hero .sub{margin:14px 0 0;font-size:16px;color:var(--sky);max-width:34ch}
+.hero .sub::before{content:"";display:block;width:48px;height:2px;margin:0 0 12px;background:var(--gold)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .card .img img,.grid3 .img img,.feat .img img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -220,17 +224,13 @@ tbody tr:hover{background:#f8fbff}
 
 /* ================= DA 769px (tablet): tabelle tariffe, chi sono affiancato ================= */
 @media (min-width:769px){
-  /* titolo in alto a sinistra, sul cielo scuro: resta nella prima schermata e lascia libere torre e piazza */
-  .hero{display:flex;align-items:flex-start;width:100%;aspect-ratio:1034/731}
+  /* titolo nel cielo in alto a sinistra, fuori da torre ed edificio (che partono al 13% e al 31% dell'altezza) */
+  .hero{display:block;width:100%;aspect-ratio:4/3}
   .hero-img{position:absolute;inset:0;aspect-ratio:auto;height:100%}
-  .hero::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(180deg,rgba(13,24,33,.62) 0%,rgba(13,24,33,.28) 30%,rgba(13,24,33,0) 52%),
-    linear-gradient(90deg,rgba(13,24,33,.45) 0%,rgba(13,24,33,0) 45%)}
-  /* il testo sta nel 40% sinistro della foto, a sinistra della torre, qualunque sia la larghezza */
-  .hero .t{max-width:none;margin:0;padding:clamp(36px,6vw,116px) 0 0 max(5vw,28px);width:44vw}
-  .hero h1{max-width:none;font-size:clamp(40px,3.9vw,84px);line-height:1.04;text-shadow:0 2px 24px rgba(7,20,31,.45)}
-  .hero .sub{max-width:30ch;margin-top:clamp(14px,1.4vw,24px);font-size:clamp(17px,1.25vw,22px);color:#e6eef8;text-shadow:0 1px 12px rgba(7,20,31,.6)}
-  .hero .sub::before{content:"";display:block;width:56px;height:2px;margin:0 0 clamp(12px,1.2vw,18px);background:var(--gold)}
+  .hero .t{max-width:none;margin:0;padding:clamp(28px,4.2vw,84px) 0 0 max(5vw,28px);width:42vw}
+  .hero h1{max-width:none;font-size:clamp(38px,3.8vw,80px);line-height:1.04}
+  .hero .sub{max-width:30ch;margin-top:clamp(12px,1.2vw,22px);font-size:clamp(16px,1.2vw,22px);color:#e6eef8}
+  .hero .sub::before{width:56px;margin-bottom:clamp(12px,1.2vw,18px)}
   .desktop-table{display:block}
   .mobile-table{display:none}
   .page-chisono .cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
