@@ -39,13 +39,23 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList
     void el.offsetWidth; /* applica subito lo stato iniziale, senza transizione */
     el.classList.remove('reveal-reset');
   }
+  /* pagine con poco testo (Chi sono, Itinerari, Altri Itinerari): basta che la foto si veda in parte,
+     e dopo 1 secondo l'animazione parte da sola, senza dover scorrere */
+  var soft=/(^|\s)page-(chisono|itinerari|altri_itinerari)(\s|$)/.test(document.body.className),t0=Date.now();
+  function arm(el){
+    if(el._rvT)return;
+    el._rvT=setTimeout(function(){el._rvT=null;if(el._rvIn)el.classList.add('revealed');},1000);
+  }
+  function disarm(el){if(el._rvT){clearTimeout(el._rvT);el._rvT=null;}}
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      var rh=e.rootBounds?e.rootBounds.height:window.innerHeight;
+      var el=e.target,rh=e.rootBounds?e.rootBounds.height:window.innerHeight;
+      el._rvIn=e.isIntersecting;
       /* ben visibile: almeno il 60% della foto, oppure (foto molto alte) metà dello schermo */
-      if(e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=rh*.5)){e.target.classList.add('revealed');}
-      else if(!e.isIntersecting){reset(e.target);}
+      if(e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=rh*.5)&&!(soft&&Date.now()-t0<1000)){disarm(el);el.classList.add('revealed');}
+      else if(soft&&e.isIntersecting&&!el.classList.contains('revealed')){arm(el);}
+      else if(!e.isIntersecting){disarm(el);reset(el);}
     });
-  },{threshold:[0,.2,.4,.6,.8,1],rootMargin:'0px 0px -12% 0px'});
+  },{threshold:[0,.01,.2,.4,.6,.8,1],rootMargin:soft?'0px':'0px 0px -12% 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
