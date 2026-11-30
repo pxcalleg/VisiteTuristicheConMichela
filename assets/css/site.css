@@ -220,10 +220,17 @@ tbody tr:hover{background:#f8fbff}
 
 /* ================= DA 769px (tablet): tabelle tariffe, chi sono affiancato ================= */
 @media (min-width:769px){
-  .hero{display:flex;align-items:center;width:100%;aspect-ratio:1034/731}
+  /* titolo in alto a sinistra, sul cielo scuro: resta nella prima schermata e lascia libere torre e piazza */
+  .hero{display:flex;align-items:flex-start;width:100%;aspect-ratio:1034/731}
   .hero-img{position:absolute;inset:0;aspect-ratio:auto;height:100%}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,33,.78),rgba(13,24,33,.35) 45%,rgba(13,24,33,0) 70%)}
-  .hero .t{padding-top:0;padding-bottom:0}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(13,24,33,.62) 0%,rgba(13,24,33,.28) 30%,rgba(13,24,33,0) 52%),
+    linear-gradient(90deg,rgba(13,24,33,.45) 0%,rgba(13,24,33,0) 45%)}
+  /* il testo sta nel 40% sinistro della foto, a sinistra della torre, qualunque sia la larghezza */
+  .hero .t{max-width:none;margin:0;padding:clamp(36px,6vw,116px) 0 0 max(5vw,28px);width:44vw}
+  .hero h1{max-width:none;font-size:clamp(40px,3.9vw,84px);line-height:1.04;text-shadow:0 2px 24px rgba(7,20,31,.45)}
+  .hero .sub{max-width:30ch;margin-top:clamp(14px,1.4vw,24px);font-size:clamp(17px,1.25vw,22px);color:#e6eef8;text-shadow:0 1px 12px rgba(7,20,31,.6)}
+  .hero .sub::before{content:"";display:block;width:56px;height:2px;margin:0 0 clamp(12px,1.2vw,18px);background:var(--gold)}
   .desktop-table{display:block}
   .mobile-table{display:none}
   .page-chisono .cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
@@ -258,7 +265,6 @@ tbody tr:hover{background:#f8fbff}
   .col figure{margin:4px -10px 20px}
   .sec .col h2{font-size:clamp(28px,3vw,36px)}
   .col h1{font-size:clamp(26px,2.6vw,34px)}
-  .hero h1{font-size:clamp(64px,6.4vw,84px)}
   .quote{font-size:clamp(22px,2.3vw,27px);margin-bottom:56px}
   .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ctas{margin-top:52px}
