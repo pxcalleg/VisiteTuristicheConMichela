@@ -32,12 +32,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList
     }
     el.classList.add('reveal-ready');el.appendChild(g);
   });
+  /* l'animazione si ripete ogni volta che la foto rientra nello schermo (scorrendo in giù o in su, o ricaricando) */
+  function reset(el){
+    if(!el.classList.contains('revealed'))return;
+    el.classList.add('reveal-reset');el.classList.remove('revealed');
+    void el.offsetWidth; /* applica subito lo stato iniziale, senza transizione */
+    el.classList.remove('reveal-reset');
+  }
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       var rh=e.rootBounds?e.rootBounds.height:window.innerHeight;
       /* ben visibile: almeno il 60% della foto, oppure (foto molto alte) metà dello schermo */
-      if(e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=rh*.5)){e.target.classList.add('revealed');io.unobserve(e.target);
-        setTimeout(function(){var g=e.target.querySelector('.reveal-tiles');if(g)g.remove();},2400);}
+      if(e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=rh*.5)){e.target.classList.add('revealed');}
+      else if(!e.isIntersecting){reset(e.target);}
     });
   },{threshold:[0,.2,.4,.6,.8,1],rootMargin:'0px 0px -12% 0px'});
   els.forEach(function(el){io.observe(el);});

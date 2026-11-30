@@ -310,4 +310,5 @@ tbody tr:hover{background:#f8fbff}
 .reveal-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none}
 .reveal-tiles span{background:var(--tint);opacity:1;transform:scale(1.02);transition:opacity .55s ease,transform .55s ease}
 .revealed .reveal-tiles span{opacity:0;transform:scale(.9)}
+.reveal-reset img,.reveal-reset .reveal-tiles span{transition:none!important}
 @media (prefers-reduced-motion:reduce){.reveal-tiles{display:none}.reveal-ready img{transform:none}}
