@@ -220,7 +220,7 @@ tbody tr:hover{background:#f8fbff}
 
 /* ================= DA 769px (tablet): tabelle tariffe, chi sono affiancato ================= */
 @media (min-width:769px){
-  .hero{display:flex;align-items:center;max-width:1440px;margin:0 auto;aspect-ratio:1034/731}
+  .hero{display:flex;align-items:center;width:100%;aspect-ratio:1034/731}
   .hero-img{position:absolute;inset:0;aspect-ratio:auto;height:100%}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,33,.78),rgba(13,24,33,.35) 45%,rgba(13,24,33,0) 70%)}
   .hero .t{padding-top:0;padding-bottom:0}
