@@ -71,10 +71,11 @@ figure{margin:0}
 .quote{max-width:860px;margin:0 auto 36px;text-align:center;font:italic 500 19px/1.55 var(--serif);color:#1e3a5c}
 
 /* intestazione delle pagine interne */
-.page-hero{position:relative;display:flex;align-items:center;min-height:150px;padding:32px 0;background:var(--navy-2);color:#d7e3f1;overflow:hidden}
+.page-hero{--rw:64px;position:relative;display:flex;align-items:center;min-height:150px;padding:32px 0;color:#d7e3f1;overflow:hidden;
+  background:url(../img/rametto-sx.webp) left -18px bottom/auto 100% no-repeat,url(../img/rametto-dx.webp) right -18px bottom/auto 100% no-repeat,var(--navy-2)}
 .page-hero::before{content:"";position:absolute;inset:0;background:url(../../wp-content/uploads/2026/01/texture.webp) center/cover;opacity:.12;mix-blend-mode:screen}
 .page-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0,rgba(24,99,220,.35),transparent 60%)}
-.page-hero .wrap{position:relative;z-index:1}
+.page-hero .wrap{position:relative;z-index:1;padding-inline:max(var(--gutter),calc(var(--rw) - max(0px,(100vw - 1240px)/2)))}
 .page-hero h1{color:var(--gold);margin:0;font-size:32px;line-height:1.1;max-width:none}
 
 /* colonne di WordPress -> schede in colonna singola */
@@ -209,7 +210,7 @@ tbody tr:hover{background:#f8fbff}
   :root{--gutter:28px}
   .sec{padding:64px 0}
   .sec h2,.page-hero h1{font-size:36px}
-  .page-hero{min-height:190px}
+  .page-hero{min-height:190px;--rw:118px;background-position:left bottom,right bottom,0 0}
   .page-hero h1{font-size:40px}
   .quote{font-size:22px;margin-bottom:44px}
   .cols,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -253,7 +254,7 @@ tbody tr:hover{background:#f8fbff}
   .sec h2,.page-hero h1{font-size:clamp(38px,4vw,48px);margin-bottom:22px}
   .sec h3{font-size:24px}
   /* stessa altezza per tutte le intestazioni delle pagine interne, titolo su una riga */
-  .page-hero{min-height:clamp(220px,17vw,280px);padding:40px 0}
+  .page-hero{min-height:clamp(220px,17vw,280px);padding:40px 0;--rw:clamp(136px,10vw,168px)}
   .page-hero h1{font-size:clamp(44px,4.2vw,60px);white-space:nowrap}
   .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-bottom:36px}
   .col{padding:26px 26px 12px;font-size:16px}
