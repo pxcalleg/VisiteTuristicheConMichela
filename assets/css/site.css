@@ -254,7 +254,7 @@ tbody tr:hover{background:#f8fbff}
   .sec h3{font-size:24px}
   .page-hero{padding:clamp(72px,8vw,112px) 0 clamp(56px,6vw,80px)}
   .page-hero h1{font-size:clamp(48px,5.4vw,68px)}
-  .cols{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:36px}
+  .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-bottom:36px}
   .col{padding:26px 26px 12px;font-size:16px}
   .col figure{margin:4px -10px 20px}
   .sec .col h2{font-size:clamp(28px,3vw,36px)}
