@@ -96,13 +96,14 @@ figcaption{font-size:13px;color:#6b7c90;margin-top:8px;text-align:center}
 .page-chisono .col figure img{aspect-ratio:auto;border-radius:12px;box-shadow:0 14px 32px rgba(18,58,107,.16)}
 
 /* ---------- Home ---------- */
-/* copertina come nel brandbook 6: la foto di Busseto si vede sempre intera (proporzioni 1034x731, nessun ritaglio).
-   Telefono: foto intera e titolo subito sotto su fondo blu notte. Da 769px: titolo sovrapposto alla foto. */
+/* copertina: foto di Piazza Garibaldi a Parma.
+   Telefono: titolo su fondo blu notte e foto 4:3 sotto. Da 960px: foto a tutta schermata con il titolo sovrapposto. */
 .hero{position:relative;display:flex;flex-direction:column;color:#fff;overflow:hidden;
-  /* cielo notturno del brand dietro la foto scontornata (il cielo della foto è trasparente) */
   background:linear-gradient(180deg,#07141f 0%,var(--navy-2) 38%,#16365f 78%,#1d4475 100%)}
-.hero-img{display:block;position:relative;width:100%;aspect-ratio:1536/825}
-.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-img{display:block;position:relative;width:100%;aspect-ratio:4/3;
+  /* telefono: la foto sfuma in alto nel blu del titolo */
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* telefono: titolo nel cielo, sopra la foto; la torre "sale" nello stesso blu */
 .hero .t{order:-1;position:relative;z-index:1;padding-top:36px;padding-bottom:0}
 .hero h1{font:500 38px/1.06 var(--serif);max-width:11ch}
@@ -280,26 +281,26 @@ tbody tr:hover{background:#f8fbff}
   .sec .calendario-header h1{font-size:40px}
 }
 
-/* ================= DA 960px: titolo sovrapposto nel cielo =================
-   La foto è ritagliata appena sopra la torre e subito sotto il basamento di Verdi (1536x825).
-   Il cielo libero a sinistra (42% della larghezza) è alto circa il 28% della foto. */
+/* ================= DA 960px: copertina "splash" a tutta larghezza =================
+   Foto di Piazza Garibaldi (Parma, 2048x1536) che riempie la prima schermata da bordo a bordo.
+   Il ritaglio (object-fit:cover) segue la forma dello schermo e resta centrato sulla torre del Governatore
+   e sulla statua di Garibaldi, che restano intere da notebook a monitor grandi. */
 @media (min-width:960px){
-  /* altezza = la minore tra "foto a tutta larghezza" e "schermata meno testata": la foto si vede sempre intera,
-     dalla cima della torre al basamento di Verdi. Se lo schermo è più basso della foto a tutta larghezza,
-     la foto si stringe un poco e i bordi sfumano nel blu della notte (niente bande nette). */
-  .hero{display:block;width:100%;height:min(calc(100vw * 825 / 1536),calc(100svh - var(--header) - 1px));min-height:460px}
-  .hero-img{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:auto;height:100%;aspect-ratio:1536/825;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
-            mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
-  .hero-img img{object-fit:cover;object-position:50% 100%}
-  .hero .t{max-width:none;margin:0;padding:clamp(14px,min(2vw,3svh),44px) 0 0 max(5vw,28px);width:42vw}
+  .hero{display:block;width:100%;height:calc(100svh - var(--header) - 1px);min-height:460px;max-height:calc(100vw * 3 / 4)}
+  .hero-img{position:absolute;inset:0;aspect-ratio:auto;height:100%;-webkit-mask-image:none;mask-image:none}
+  .hero-img img{object-fit:cover;object-position:50% 47%}
+  /* velatura blu dal bordo sinistro: rende leggibile il titolo sopra la foto */
+  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(7,20,31,.85) 0,rgba(7,20,31,.55) 30%,transparent 55%)}
+  /* titolo a metà altezza sulla sinistra, staccato dalla testata */
+  .hero .t{position:absolute;z-index:3;margin:0;padding:0;width:auto;max-width:max(34vw,430px);
+    left:max(5vw,28px);top:50%;transform:translateY(-50%)}
   .hero h1{max-width:none;font-size:clamp(30px,min(3.3vw,6.2svh),72px);line-height:1.04}
-  .hero .sub{max-width:none;white-space:nowrap;margin-top:clamp(10px,.9vw,18px);font-size:clamp(15px,1.1vw,20px);color:#e6eef8}
+  .hero .sub{max-width:none;margin-top:clamp(10px,.9vw,18px);font-size:clamp(15px,1.1vw,20px);color:#e6eef8}
   .hero .sub::before{width:56px;margin-bottom:clamp(10px,.9vw,16px)}
 }
-/* tra 960 e 1199px il cielo libero è più basso: titolo un po' più compatto */
 @media (min-width:960px) and (max-width:1199px){
-  .hero .t{padding-top:12px}
+  .hero .t{max-width:max(25vw,250px)}
   .hero h1{font-size:30px}
   .hero .sub{font-size:14px;line-height:1.6;margin-top:8px}
   .hero .sub::before{margin-bottom:8px}
@@ -317,30 +318,3 @@ tbody tr:hover{background:#f8fbff}
 .reveal-reset img,.reveal-reset .reveal-tiles span{transition:none!important}
 @media (prefers-reduced-motion:reduce){.reveal-tiles{display:none}.reveal-ready img{transform:none}}
 
-/* copertina: rametti dorati ai lati della foto, che salgono dagli angoli in basso (solo da 960px).
-   --hh = altezza della copertina, --rw = larghezza del rametto, --mg = fascia laterale libera accanto alla foto.
-   Il rametto sta per metà nella fascia laterale (o fuori schermo) e copre la foto solo per l'altra metà. */
-@media (min-width:960px){
-  .hero{--hh:min(calc(100vw * 825 / 1536),calc(100svh - var(--header) - 1px));--rw:calc(var(--hh) * .78 * 233 / 440);
-    --mg:calc((100% - min(100%,var(--hh) * 1536 / 825)) / 2)}
-  .hero::before,.hero::after{content:"";position:absolute;bottom:0;height:78%;width:var(--rw);z-index:2;pointer-events:none;
-    background:url(../img/rametto-sx.webp) left bottom/contain no-repeat;filter:brightness(1.25) saturate(1.1)}
-  .hero::before{left:max(var(--rw) * -.25,var(--mg) - var(--rw) * .55)}
-  .hero::after{right:max(var(--rw) * -.25,var(--mg) - var(--rw) * .55);background-image:url(../img/rametto-dx.webp);background-position:right bottom}
-  .hero-img{z-index:1}
-  .hero .t{z-index:3}
-}
-
-/* Home da 960px: titolo a metà altezza sulla sinistra, staccato dalla testata.
-   Una velatura blu dal bordo sinistro lo rende leggibile sopra il castello; resta lontano dalla torre e da Verdi.
-   Parte subito a destra del rametto sinistro. */
-@media (min-width:960px){
-  .hero .t{position:absolute;z-index:3;margin:0;padding:0;width:auto;max-width:max(34vw,430px);top:50%;transform:translateY(-50%);
-    left:calc(max(var(--rw) * -.25,var(--mg) - var(--rw) * .55) + var(--rw) + 12px)}
-  .hero .sub{white-space:normal}
-  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg,rgba(7,20,31,.85) 0,rgba(7,20,31,.55) 30%,transparent 55%)}
-}
-@media (min-width:960px) and (max-width:1199px){
-  .hero .t{max-width:max(25vw,250px)}
-}
